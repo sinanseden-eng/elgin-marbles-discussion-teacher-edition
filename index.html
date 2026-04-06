@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Edition: Elgin Marbles Discussion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --museum-navy: #0f172a;
+            --museum-gold: #d4af37;
+            --museum-stone: #f8fafc;
+            --teacher-red: #9f1239;
+        }
+        body {
+            font-family: 'Lora', serif;
+            background-color: var(--museum-navy);
+            background-image: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+            color: var(--museum-stone);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 2rem;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 1px;
+        }
+        
+        /* Teacher UI Elements */
+        .tab-btn {
+            transition: all 0.2s ease;
+            border-bottom: 3px solid transparent;
+        }
+        .tab-btn.active {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--museum-gold);
+            border-bottom: 3px solid var(--museum-gold);
+            font-weight: 700;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .guide-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 4px solid var(--museum-gold);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 1.5rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.2);
+        }
+        
+        .devil-box {
+            background: rgba(159, 18, 57, 0.15); /* Rose tinted */
+            border-left: 4px solid #f43f5e;
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-start pt-4 md:pt-10">
+
+    <!-- Ambient Texture -->
+    <div class="fixed top-0 left-0 w-full h-full pointer-events-none opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+
+    <div class="max-w-7xl w-full relative z-10 flex flex-col lg:flex-row gap-8">
+        
+        <!-- MAIN CONTENT (LEFT) -->
+        <div class="lg:w-2/3 flex flex-col gap-6">
+            
+            <!-- Header -->
+            <div class="text-left mb-2 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="bg-red-700 text-white font-bold uppercase tracking-[0.2em] text-xs px-3 py-1 rounded shadow-lg border border-red-500">Teacher Edition</span>
+                        <p class="text-yellow-500 font-bold uppercase tracking-[0.2em] text-xs">Unit 5 Seminar Guide</p>
+                    </div>
+                    <h1 class="text-4xl md:text-5xl font-display font-bold text-white mb-2">Who Owns the Past?</h1>
+                    <p class="text-lg text-slate-300 italic">Moderator Prompts & Devil's Advocate Scaffolding</p>
+                </div>
+            </div>
+
+            <!-- TAB NAVIGATION -->
+            <div class="flex flex-wrap gap-2 border-b border-slate-700 pb-0">
+                <button class="tab-btn active font-display tracking-widest px-4 py-3 text-slate-400 hover:text-yellow-400 uppercase text-sm" onclick="openTab(event, 'tab-q1')">Q1: Emotion</button>
+                <button class="tab-btn font-display tracking-widest px-4 py-3 text-slate-400 hover:text-yellow-400 uppercase text-sm" onclick="openTab(event, 'tab-q2')">Q2: Intentions</button>
+                <button class="tab-btn font-display tracking-widest px-4 py-3 text-slate-400 hover:text-yellow-400 uppercase text-sm" onclick="openTab(event, 'tab-q3')">Q3: Universal</button>
+                <button class="tab-btn font-display tracking-widest px-4 py-3 text-slate-400 hover:text-yellow-400 uppercase text-sm" onclick="openTab(event, 'tab-q4')">Q4: The Slope</button>
+                <button class="tab-btn font-display tracking-widest px-4 py-3 text-slate-400 hover:text-yellow-400 uppercase text-sm" onclick="openTab(event, 'tab-q5')">Q5: Local Link</button>
+                <button class="tab-btn font-display tracking-widest px-4 py-3 text-slate-400 hover:text-blue-400 uppercase text-sm" onclick="openTab(event, 'tab-tips')">General Tips</button>
+            </div>
+
+            <!-- TAB CONTENT: Q1 -->
+            <div id="tab-q1" class="tab-content active bg-slate-800/50 p-8 rounded-2xl border border-slate-600 shadow-xl">
+                <!-- Student Question -->
+                <div class="flex items-start gap-4 mb-6 pb-6 border-b border-slate-700">
+                    <span class="bg-yellow-500 text-black w-8 h-8 flex items-center justify-center rounded-full font-bold font-display shrink-0 mt-1">1</span>
+                    <p class="text-xl leading-relaxed text-white">Melina Mercouri stated: <em>"They are the symbol and the blood and the soul of the Greek people."</em> How effectively does her passion influence your opinion compared to reading a standard history textbook?</p>
+                </div>
+                
+                <!-- Teacher Notes -->
+                <div class="guide-box">
+                    <h3 class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>🧠</span> Scaffold the Emotion vs. Logic</h3>
+                    <p class="text-slate-300 text-sm mb-4 leading-relaxed">For the Melina Mercouri quote, write two headings on the board: <strong class="text-rose-400">HEART (Emotion)</strong> and <strong class="text-blue-400">HEAD (Logic)</strong>.</p>
+                    <ul class="list-disc list-inside text-sm text-slate-300 space-y-2 font-serif italic">
+                        <li>Ask them to categorize her quote: <span class="text-white font-bold">"Is she appealing to our heart or our head?"</span></li>
+                        <li>Then ask: <span class="text-white font-bold">"Which one is more powerful in convincing the United Nations? A history book (Head) or a passionate speech about the 'soul' of the people (Heart)?"</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Q2 -->
+            <div id="tab-q2" class="tab-content bg-slate-800/50 p-8 rounded-2xl border border-slate-600 shadow-xl">
+                <div class="flex items-start gap-4 mb-6 pb-6 border-b border-slate-700">
+                    <span class="bg-yellow-500 text-black w-8 h-8 flex items-center justify-center rounded-full font-bold font-display shrink-0 mt-1">2</span>
+                    <p class="text-xl leading-relaxed text-white">Lord Elgin claimed he took the marbles to "save" them from destruction during a time of war. To what extent does a "good intention" in the past <strong>justify</strong> keeping an artifact today?</p>
+                </div>
+                
+                <div class="guide-box">
+                    <h3 class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>📱</span> Everyday Analogy (Make it Tangible)</h3>
+                    <p class="text-slate-300 text-sm italic font-serif leading-relaxed">"Imagine you leave your expensive smartphone in the cafeteria. Another student takes it home to 'save' it from getting stolen. A week later, you ask for it back, but they say, <strong class="text-white">'No, I saved it, so I should keep it.'</strong> Do you accept their justification?" <br><span class="text-yellow-500 font-sans text-xs mt-2 not-italic block">This immediately helps them grasp the flaw in Elgin's argument.</span></p>
+                </div>
+
+                <div class="devil-box">
+                    <h3 class="text-rose-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>😈</span> Devil's Advocate Responses</h3>
+                    <p class="text-slate-300 text-xs mb-3">If students agree too easily, act as the British Museum Director and challenge them with these arguments:</p>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-black/30 p-4 rounded border border-rose-900/50">
+                            <p class="text-xs font-bold text-rose-300 uppercase mb-1">Argument: Historical Preservation</p>
+                            <p class="text-sm font-serif italic text-white">"The Parthenon was being used to store gunpowder and locals were burning marble to make lime. Our justification for keeping them is preservation. If Lord Elgin hadn't taken them, they <strong class="text-emerald-400">might have been</strong> completely destroyed. He <strong class="text-emerald-400">must have believed</strong> he was saving them."</p>
+                        </div>
+                        <div class="bg-black/30 p-4 rounded border border-rose-900/50">
+                            <p class="text-xs font-bold text-rose-300 uppercase mb-1">Argument: Legal Permission</p>
+                            <p class="text-sm font-serif italic text-white">"We refuse to admit that this was loot. It was a legal acquisition because the ruling Ottoman government gave Elgin official permission (a firman) to take the stones."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Q3 -->
+            <div id="tab-q3" class="tab-content bg-slate-800/50 p-8 rounded-2xl border border-slate-600 shadow-xl">
+                <div class="flex items-start gap-4 mb-6 pb-6 border-b border-slate-700">
+                    <span class="bg-yellow-500 text-black w-8 h-8 flex items-center justify-center rounded-full font-bold font-display shrink-0 mt-1">3</span>
+                    <p class="text-xl leading-relaxed text-white"><strong>The Universal Museum Argument:</strong> The British Museum argues that keeping the marbles in London allows millions of international visitors to see world history connected in one place. Do artifacts belong to the "world" or to their "country of origin"?</p>
+                </div>
+
+                <div class="guide-box">
+                    <h3 class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>📸</span> Everyday Analogy (Make it Tangible)</h3>
+                    <p class="text-slate-300 text-sm italic font-serif leading-relaxed">"Imagine someone takes your family’s most precious photo album and puts it in a famous museum in New York because <strong class="text-white">'millions of people can see it there.'</strong> Does the exposure make it right?"</p>
+                </div>
+
+                <div class="devil-box">
+                    <h3 class="text-rose-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>😈</span> Devil's Advocate Response</h3>
+                    <p class="text-slate-300 text-xs mb-3">Challenge the class with the British Museum's perspective:</p>
+                    <div class="bg-black/30 p-4 rounded border border-rose-900/50">
+                        <p class="text-xs font-bold text-rose-300 uppercase mb-1">Argument: Legacy of Humanity</p>
+                        <p class="text-sm font-serif italic text-white">"These artifacts do not just belong to Greece; they are the legacy of all humanity. In London, millions of international tourists can admire them for free and compare them to other ancient civilizations in the same building."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Q4 -->
+            <div id="tab-q4" class="tab-content bg-slate-800/50 p-8 rounded-2xl border border-slate-600 shadow-xl">
+                <div class="flex items-start gap-4 mb-6 pb-6 border-b border-slate-700">
+                    <span class="bg-yellow-500 text-black w-8 h-8 flex items-center justify-center rounded-full font-bold font-display shrink-0 mt-1">4</span>
+                    <p class="text-xl leading-relaxed text-white"><strong>The Slippery Slope:</strong> Museum directors fear that if they return the Elgin Marbles, it will set a precedent, and they will be forced to empty their entire museums. Is this a valid fear?</p>
+                </div>
+
+                <div class="guide-box">
+                    <h3 class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>📉</span> Deconstruct the "Slippery Slope"</h3>
+                    <p class="text-slate-300 text-sm mb-4">This argument is notoriously hard for ESL students to unpack. <strong>Draw an actual slope on the board.</strong> At the top, write <em>"Return Elgin Marbles."</em> At the bottom, write <em>"British Museum is completely empty."</em></p>
+                    <ul class="list-disc list-inside text-sm text-slate-300 space-y-3 font-serif italic">
+                        <li>Ask: <span class="text-white font-bold">"Is it possible to stop halfway down the slope? Or does returning ONE stolen item mean you MUST return everything?"</span></li>
+                        <li>Prompt: <span class="text-white font-bold">"If a thief returns one stolen car, does he have to return every car he ever stole? Yes. Does that mean he shouldn't return the first one?"</span></li>
+                    </ul>
+                </div>
+
+                <div class="devil-box">
+                    <h3 class="text-rose-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>😈</span> Devil's Advocate Response</h3>
+                    <div class="bg-black/30 p-4 rounded border border-rose-900/50">
+                        <p class="text-xs font-bold text-rose-300 uppercase mb-1">Argument: The Precedent</p>
+                        <p class="text-sm font-serif italic text-white">"If we agree to repatriate these statues, the consequences will be disastrous. Every country will demand their history back, and the Louvre and the British Museum will be completely emptied of their heritage."</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: Q5 -->
+            <div id="tab-q5" class="tab-content bg-slate-800/50 p-8 rounded-2xl border border-slate-600 shadow-xl">
+                <div class="flex items-start gap-4 mb-6 pb-6 border-b border-slate-700">
+                    <span class="bg-yellow-500 text-black w-8 h-8 flex items-center justify-center rounded-full font-bold font-display shrink-0 mt-1">5</span>
+                    <p class="text-xl leading-relaxed text-white">Türkiye also has a massive amount of historical artifacts currently housed in European museums (e.g., the Altar of Zeus in Berlin). How does living in a country with a similar history of "lost artifacts" shape your perspective on Greece's fight for the Marbles?</p>
+                </div>
+                
+                <div class="guide-box">
+                    <h3 class="text-yellow-400 font-bold uppercase tracking-widest text-sm mb-3 flex items-center gap-2"><span>🌍</span> Personal Connection & Empathy</h3>
+                    <p class="text-slate-300 text-sm italic font-serif leading-relaxed">If students are struggling, ask them to imagine visiting Berlin and seeing a Turkish artifact. Use this moment to enforce the Devil's Advocate roleplay if they are universally agreeing with Greece too easily. Force them to justify the "Universal Museum" concept using the Turkish examples.</p>
+                </div>
+            </div>
+
+            <!-- TAB CONTENT: GENERAL TIPS -->
+            <div id="tab-tips" class="tab-content bg-slate-800/50 p-8 rounded-2xl border border-blue-500 shadow-xl">
+                <h2 class="text-3xl font-display text-blue-400 mb-6 border-b border-slate-700 pb-4">Mastering TOK Discussions</h2>
+                
+                <div class="space-y-6">
+                    <div class="bg-blue-900/30 p-5 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-white mb-2 flex items-center gap-2">🗣️ The "Think-Pair-Share" Rule</h3>
+                        <p class="text-sm text-slate-300">Before anyone is allowed to speak to the whole class, force them to discuss their answer with a partner for 60 seconds. This drastically lowers the anxiety of speaking and allows them to "test run" their critical thinking in a safe space first!</p>
+                    </div>
+
+                    <div class="bg-blue-900/30 p-5 rounded-lg border-l-4 border-blue-500">
+                        <h3 class="font-bold text-white mb-2 flex items-center gap-2">🎯 Leverage the Language Sidebar</h3>
+                        <p class="text-sm text-slate-300 mb-2">When a student is stuck and doesn't know how to start, don't ask for a whole argument. Point them directly to the right-hand panel.</p>
+                        <ul class="text-sm text-slate-300 list-disc list-inside font-serif italic space-y-1">
+                            <li>"Don't try to answer the whole question yet. Just look at the word 'heritage'. Give me one sentence about Greece and their heritage."</li>
+                            <li>"Look at the green phrase: 'can't have expected'. How can we use that for the British Museum?"</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-rose-900/30 p-5 rounded-lg border-l-4 border-rose-500">
+                        <h3 class="font-bold text-white mb-2 flex items-center gap-2">🎭 Force "Devil's Advocate" Roleplay</h3>
+                        <p class="text-sm text-slate-300 mb-2">If students are agreeing too easily or giving shallow answers (e.g., "Yes, they should return them because stealing is bad"), force them to switch sides.</p>
+                        <p class="text-sm text-slate-300 italic font-serif">"Okay, now you are the Director of the British Museum. The British government pays you to protect these artifacts for the world. Defend your museum."</p>
+                        <p class="text-xs text-rose-300 mt-2 font-bold uppercase">This forces them to critically evaluate the other side's perspective, which is the core of TOK.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR (RIGHT) - Persistent -->
+        <div class="lg:w-1/3 flex flex-col gap-6">
+            
+            <!-- Language Target Box -->
+            <div class="bg-slate-900 border-2 border-slate-600 p-6 rounded-xl shadow-2xl sticky top-6">
+                <h3 class="text-yellow-500 font-bold uppercase tracking-widest text-sm mb-4 border-b border-slate-700 pb-2">🎯 Language Targets</h3>
+                <p class="text-xs text-slate-400 mb-4 italic">Direct students to use these structures when they are stuck!</p>
+                
+                <h4 class="text-white font-serif font-bold mb-2">Modals of Speculation:</h4>
+                <ul class="text-sm text-slate-300 space-y-2 mb-6 font-mono bg-black/50 p-3 rounded border border-slate-700">
+                    <li>• "Lord Elgin <span class="text-emerald-400 font-bold">must have thought</span>..."</li>
+                    <li>• "If they return them, it <span class="text-emerald-400 font-bold">might set</span> a precedent..."</li>
+                    <li>• "The Museum <span class="text-emerald-400 font-bold">can't have expected</span> this..."</li>
+                </ul>
+
+                <h4 class="text-white font-serif font-bold mb-2">Target Vocabulary:</h4>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Repatriate</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Heritage</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Legacy</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Loot</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Justification</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Consequences</span>
+                    <span class="bg-slate-800 text-yellow-500 px-2 py-1 rounded border border-yellow-500/30">Get Defensive</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Simple JavaScript for Tab Switching -->
+    <script>
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // Show current tab and add active class
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
